@@ -1,0 +1,12 @@
+{
+  "name": "2026-spring-festival",
+  "version": "1.0.0",
+  "description": "2026马年新春祝福网页",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": ["spring-festival", "new-year", "blessing"],
+  "author": "孙子鹏",
+  "license": "MIT"
+}
