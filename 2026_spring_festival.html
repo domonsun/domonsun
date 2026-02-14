@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 核心：适配微信手机端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>孙子鹏的祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "PingFang SC", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #d43f8d, #ff6b00, #ffd700);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* 顶部标题 */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* 代码风格祝福卡片 */
+        .code-card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideInLeft 1s ease-out 0.8s both;
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .code-card pre {
+            white-space: pre-wrap; /* 适配手机换行 */
+        }
+        .code-card .comment {
+            color: #6a9955;
+        }
+        .code-card .keyword {
+            color: #569cd6;
+        }
+        .code-card .string {
+            color: #ce9178;
+        }
+        .code-card .function {
+            color: #dcdcaa;
+        }
+        /* 专属祝福板块 */
+        .blessing-list {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out 1.2s both;
+        }
+        .blessing-list h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+        }
+        .blessing-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out;
+        }
+        .blessing-item:nth-child(2) {
+            animation-delay: 1.4s;
+        }
+        .blessing-item:nth-child(3) {
+            animation-delay: 1.6s;
+        }
+        .blessing-item:nth-child(4) {
+            animation-delay: 1.8s;
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .blessing-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.2);
+        }
+        .blessing-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+        .blessing-item p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        /* 互动祝福按钮 */
+        .interactive-section {
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeIn 1s ease-out 2s both;
+        }
+        .interactive-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+            text-align: left;
+        }
+        .bless-btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+        .bless-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.5);
+        }
+        .bless-btn:active {
+            transform: translateY(1px);
+        }
+        /* 底部寄语 */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            opacity: 0.8;
+            font-size: 14px;
+            animation: fadeIn 1s ease-out 2.5s both;
+        }
+        /* 动态灯笼装饰 */
+        .lantern {
+            position: absolute;
+            top: -50px;
+            width: 60px;
+            height: 80px;
+            animation: float 8s ease-in-out infinite;
+            z-index: -1;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8));
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        .lantern::before {
+            content: '🧧';
+            font-size: 40px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1)); }
+        }
+        /* 雪花特效 */
+        .snowflake {
+            position: fixed;
+            background-color: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            top: -10%;
+            z-index: 9999;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes snowfall {
+            0% {
+                top: -10%;
+                transform: translateX(0);
+            }
+            100% {
+                top: 100%;
+                transform: translateX(100px);
+            }
+        }
+        /* 游戏和活动板块 */
+        .games-section {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+        .games-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+        }
+        .game-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideInUp 1s ease-out;
+        }
+        .game-card h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+        /* 灯谜游戏样式 */
+        .riddle-game {
+            text-align: center;
+        }
+        .riddle-question {
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        .riddle-input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .riddle-btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .riddle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+        .riddle-result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .riddle-result.correct {
+            background: rgba(106, 153, 85, 0.3);
+            color: #6a9955;
+        }
+        .riddle-result.incorrect {
+            background: rgba(255, 0, 0, 0.3);
+            color: #ff6b6b;
+        }
+        /* 抽奖游戏样式 */
+        .lottery-game {
+            text-align: center;
+        }
+        .lottery-btn {
+            background: linear-gradient(45deg, #ff6b00, #ff9e42);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+        .lottery-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.6);
+        }
+        .lottery-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        /* 福字收集游戏样式 */
+        .fu-game {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.1);
+        }
+        .fu-character {
+            position: absolute;
+            font-size: 30px;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        .fu-character:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+        }
+        .fu-counter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        /* 愿望墙样式 */
+        .wish-wall {
+            min-height: 200px;
+            padding: 15px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .wish-input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .wish-btn {
+            background: linear-gradient(45deg, #d43f8d, #ff6b81);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .wish-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(212, 63, 141, 0.3);
+        }
+        .wish-item {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .wish-item::before {
+            content: '✨ ';
+        }
+        /* 聊天功能样式 */
+        .chat-section {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out 1.8s both;
+        }
+        .chat-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+        }
+        .chat-container {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 18px;
+            max-width: 80%;
+            font-size: 14px;
+        }
+        .chat-message.bot {
+            background: rgba(255, 215, 0, 0.3);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-message.user {
+            background: rgba(106, 153, 85, 0.3);
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .chat-btn {
+            background: linear-gradient(45deg, #d43f8d, #ff6b81);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(212, 63, 141, 0.3);
+        }
+        /* 小游戏样式 */
+        .mini-games-section {
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out 2s both;
+        }
+        .mini-games-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+        }
+        .game-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .game-card-mini {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .game-card-mini:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .game-card-mini h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+        .game-card-mini .game-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .game-container {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .game-canvas {
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 8px;
+            margin: 0 auto;
+        }
+        .game-controls {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .game-btn {
+            background: linear-gradient(45deg, #ff6b00, #ff9e42);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.3);
+        }
+        .game-info {
+            margin-top: 15px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+        /* 动画效果 */
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态灯笼装饰 -->
+    <div class="lantern" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="lantern" style="right: 10%; animation-delay: 2s;"></div>
+    <div class="lantern" style="left: 25%; animation-delay: 4s;"></div>
+    <div class="lantern" style="right: 25%; animation-delay: 6s;"></div>
+
+    <!-- 顶部标题 -->
+    <div class="header">
+        <h1>🐴 2026马年新春祝福 🧧</h1>
+        <p>愿岁岁常欢愉，年年皆胜意</p>
+    </div>
+
+    <!-- 代码风格核心祝福 -->
+    <div class="code-card">
+        <pre>
+<span class="comment"># 2026马年祝福程序</span>
+<span class="keyword">def</span> <span class="function">new_year_blessing</span>():
+    wish = {
+        <span class="string">"家人"</span>: <span class="string">"平安安康"</span>,
+        <span class="string">"朋友"</span>: <span class="string">"万事胜意"</span>,
+        <span class="string">"事业"</span>: <span class="string">"步步高升"</span>,
+        <span class="string">"生活"</span>: <span class="string">"温暖有趣"</span>
+    }
+    <span class="keyword">return</span> <span class="string">"✨ 马年运行成功 → 所有美好都编译通过！"</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    print(new_year_blessing())
+        </pre>
+    </div>
+
+    <!-- 专属亲友祝福 -->
+    <div class="blessing-list">
+        <h2>🎁 给最爱的你们</h2>
+        <div class="blessing-item">
+            <h3>致家人</h3>
+            <p>新的一年，愿爸妈身体健康，笑口常开；愿长辈福寿绵长，平安喜乐。三餐四季，家人闲坐，就是最好的年。</p>
+        </div>
+        <div class="blessing-item">
+            <h3>致朋友</h3>
+            <p>感谢一路相伴，愿新岁我们依然并肩，日子滚烫，不负韶华。马年暴富、暴美、暴顺利！</p>
+        </div>
+        <div class="blessing-item">
+            <h3>致同事/合作伙伴</h3>
+            <p>感谢过往的携手同行，新岁愿我们继续并肩，乘风破浪，事业蒸蒸日上，万事皆可期。</p>
+        </div>
+    </div>
+
+    <!-- 互动祝福按钮 -->
+    <div class="interactive-section">
+        <h2>🎉 点击送祝福</h2>
+        <button class="bless-btn" onclick="sendBlessing('family')">送祝福给家人</button>
+        <button class="bless-btn" onclick="sendBlessing('friend')">送祝福给朋友</button>
+        <button class="bless-btn" onclick="sendBlessing('all')">送祝福给所有人</button>
+    </div>
+
+    <!-- 游戏和活动板块 -->
+    <div class="games-section">
+        <h2>🎮 互动游戏 & 活动</h2>
+        
+        <!-- 灯谜游戏 -->
+        <div class="game-card">
+            <h3>🏮 春节灯谜</h3>
+            <div class="riddle-game">
+                <div class="riddle-question" id="riddleQuestion">猜一猜：守门员（打一字）</div>
+                <input type="text" class="riddle-input" id="riddleInput" placeholder="请输入答案">
+                <button class="riddle-btn" onclick="checkRiddle()">提交答案</button>
+                <div class="riddle-result" id="riddleResult"></div>
+            </div>
+        </div>
+        
+        <!-- 幸运抽奖 -->
+        <div class="game-card">
+            <h3>🎁 幸运抽奖</h3>
+            <div class="lottery-game">
+                <button class="lottery-btn" onclick="spinLottery()">🎰 开始抽奖</button>
+                <div class="lottery-result" id="lotteryResult">点击按钮开始抽奖</div>
+            </div>
+        </div>
+        
+        <!-- 福字收集游戏 -->
+        <div class="game-card">
+            <h3>🧧 福字收集</h3>
+            <div class="fu-game" id="fuGame">
+                <div class="fu-counter" id="fuCounter">收集福字：0/10</div>
+            </div>
+        </div>
+        
+        <!-- 新年愿望墙 -->
+        <div class="game-card">
+            <h3>✨ 新年愿望墙</h3>
+            <textarea class="wish-input" id="wishInput" placeholder="写下你的新年愿望..."></textarea>
+            <button class="wish-btn" onclick="addWish()">发布愿望</button>
+            <div class="wish-wall" id="wishWall"></div>
+        </div>
+        
+        <!-- 微信朋友圈内容生成器 -->
+        <div class="game-card">
+            <h3>📱 朋友圈内容生成器</h3>
+            <div style="text-align: center;">
+                <button class="bless-btn" onclick="generateCircleContent()">🎊 生成朋友圈内容</button>
+                <button class="bless-btn" onclick="copyToClipboard()">📋 复制内容</button>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px; text-align: left; font-size: 14px; line-height: 1.5; min-height: 200px;" id="circleContent">
+                    点击"生成朋友圈内容"按钮开始生成
+                </div>
+                <div id="copyResult" style="margin-top: 10px; font-weight: bold;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 互动聊天功能 -->
+    <div class="chat-section">
+        <h2>💬 互动聊天</h2>
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot">🎉 你好！我是马年祝福助手，有什么可以帮你的吗？</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="输入消息...">
+                <button class="chat-btn" onclick="sendChatMessage()">发送</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 小游戏板块 -->
+    <div class="mini-games-section">
+        <h2>🎯 经典小游戏</h2>
+        <div class="game-selector">
+            <div class="game-card-mini" onclick="selectGame('snake')">
+                <div class="game-icon">🐍</div>
+                <h3>贪吃蛇</h3>
+                <p style="font-size: 12px; opacity: 0.8;">控制方向吃食物</p>
+            </div>
+            <div class="game-card-mini" onclick="selectGame('连连看')">
+                <div class="game-icon">🔍</div>
+                <h3>连连看</h3>
+                <p style="font-size: 12px; opacity: 0.8;">连接相同图案</p>
+            </div>
+            <div class="game-card-mini" onclick="selectGame('tetris')">
+                <div class="game-icon">🧱</div>
+                <h3>俄罗斯方块</h3>
+                <p style="font-size: 12px; opacity: 0.8;">方块消除游戏</p>
+            </div>
+        </div>
+        
+        <div class="game-container" id="gameContainer">
+            <h3 id="gameTitle">请选择一个游戏开始</h3>
+            <div id="gameContent">
+                <p>点击上方的游戏卡片开始游戏</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部寄语 -->
+    <div class="footer">
+        <p>🧨 2026 · 正月初一 · 愿新年，胜旧年 🧨</p>
+        <p style="margin-top: 8px;">此祝福专属我的亲人与挚友</p>
+    </div>
+
+    <!-- 动态烟花特效 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // 页面加载后放烟花
+        window.onload = function() {
+            // 随机烟花效果
+            const fireConfetti = () => {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff0000', '#ffff00', '#ffffff', '#ff6b00', '#d43f8d']
+                });
+            };
+            
+            // 首次加载放一次
+            setTimeout(fireConfetti, 3000);
+            
+            // 点击页面任意位置触发烟花
+            document.addEventListener('click', fireConfetti);
+            
+            // 创建雪花
+            createSnowflakes();
+        };
+        
+        // 发送祝福函数
+        function sendBlessing(type) {
+            let message = '';
+            
+            switch(type) {
+                case 'family':
+                    message = '🧧 祝福家人：身体健康，平安喜乐！';
+                    break;
+                case 'friend':
+                    message = '🎊 祝福朋友：万事胜意，心想事成！';
+                    break;
+                case 'all':
+                    message = '🌟 祝福所有人：新年快乐，万事如意！';
+                    break;
+            }
+            
+            // 显示祝福消息
+            showMessage(message);
+            
+            // 触发烟花
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.5 },
+                colors: ['#ff0000', '#ffff00', '#ffffff', '#ff6b00', '#d43f8d']
+            });
+        }
+        
+        // 显示消息函数
+        function showMessage(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.position = 'fixed';
+            messageDiv.style.top = '50%';
+            messageDiv.style.left = '50%';
+            messageDiv.style.transform = 'translate(-50%, -50%)';
+            messageDiv.style.background = 'rgba(0,0,0,0.8)';
+            messageDiv.style.color = '#fff';
+            messageDiv.style.padding = '20px';
+            messageDiv.style.borderRadius = '10px';
+            messageDiv.style.zIndex = '99999';
+            messageDiv.style.fontSize = '18px';
+            messageDiv.style.textAlign = 'center';
+            messageDiv.style.animation = 'fadeInOut 2s ease-in-out';
+            messageDiv.textContent = text;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(messageDiv);
+            }, 2000);
+        }
+        
+        // 创建雪花
+        function createSnowflakes() {
+            const snowContainer = document.body;
+            
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // 随机大小
+                const size = Math.random() * 5 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // 随机位置
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                
+                // 随机动画持续时间
+                const duration = Math.random() * 10 + 5;
+                snowflake.style.animationDuration = `${duration}s`;
+                
+                // 随机延迟
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                
+                snowContainer.appendChild(snowflake);
+            }
+        }
+        
+        // 灯谜游戏
+        const riddles = [
+            { question: "守门员（打一字）", answer: "闪" },
+            { question: "七仙女嫁出去一个（打一成语）", answer: "六神无主" },
+            { question: "远看山有色，近听水无声（打一物）", answer: "画" },
+            { question: "一口吃掉牛尾巴（打一字）", answer: "告" },
+            { question: "皇帝的衣服（打一字）", answer: "袭" }
+        ];
+        let currentRiddleIndex = 0;
+        
+        function checkRiddle() {
+            const input = document.getElementById('riddleInput').value.trim();
+            const result = document.getElementById('riddleResult');
+            const currentRiddle = riddles[currentRiddleIndex];
+            
+            if (input === currentRiddle.answer) {
+                result.textContent = "🎉 答对了！太棒了！";
+                result.className = "riddle-result correct";
+                
+                // 放烟花庆祝
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff0000', '#ffff00', '#ffffff', '#ff6b00', '#d43f8d']
+                });
+                
+                // 3秒后切换到下一个灯谜
+                setTimeout(() => {
+                    currentRiddleIndex = (currentRiddleIndex + 1) % riddles.length;
+                    document.getElementById('riddleQuestion').textContent = "猜一猜：" + riddles[currentRiddleIndex].question;
+                    document.getElementById('riddleInput').value = "";
+                    result.textContent = "";
+                    result.className = "riddle-result";
+                }, 3000);
+            } else {
+                result.textContent = "😞 再试一次吧！";
+                result.className = "riddle-result incorrect";
+            }
+        }
+        
+        // 幸运抽奖
+        const prizes = [
+            "🎉 万事如意奖：心想事成！",
+            "🧧 财运亨通奖：财源广进！",
+            "🏆 事业有成奖：步步高升！",
+            "💖 幸福美满奖：家庭和睦！",
+            "🌟 吉星高照奖：好运连连！",
+            "🎁 惊喜大奖：马年大吉！"
+        ];
+        
+        function spinLottery() {
+            const result = document.getElementById('lotteryResult');
+            const button = document.querySelector('.lottery-btn');
+            
+            // 禁用按钮，防止重复点击
+            button.disabled = true;
+            button.textContent = "🎰 抽奖中...";
+            
+            // 模拟抽奖动画效果
+            let spinCount = 0;
+            const maxSpins = 10;
+            const spinInterval = setInterval(() => {
+                const randomPrize = prizes[Math.floor(Math.random() * prizes.length)];
+                result.textContent = randomPrize;
+                spinCount++;
+                
+                if (spinCount >= maxSpins) {
+                    clearInterval(spinInterval);
+                    
+                    // 最终结果
+                    const finalPrize = prizes[Math.floor(Math.random() * prizes.length)];
+                    result.textContent = finalPrize;
+                    
+                    // 放烟花庆祝
+                    confetti({
+                        particleCount: 150,
+                        spread: 100,
+                        origin: { y: 0.5 },
+                        colors: ['#ff0000', '#ffff00', '#ffffff', '#ff6b00', '#d43f8d']
+                    });
+                    
+                    // 恢复按钮
+                    setTimeout(() => {
+                        button.disabled = false;
+                        button.textContent = "🎰 开始抽奖";
+                    }, 1000);
+                }
+            }, 100);
+        }
+        
+        // 福字收集游戏
+        let fuCount = 0;
+        const maxFuCount = 10;
+        
+        function createFuCharacters() {
+            const gameArea = document.getElementById('fuGame');
+            
+            // 清空游戏区域
+            gameArea.innerHTML = '<div class="fu-counter" id="fuCounter">收集福字：0/10</div>';
+            
+            // 重置计数器
+            fuCount = 0;
+            
+            // 创建福字
+            for (let i = 0; i < maxFuCount; i++) {
+                const fu = document.createElement('div');
+                fu.classList.add('fu-character');
+                fu.textContent = '福';
+                
+                // 随机位置
+                fu.style.left = `${Math.random() * 80 + 10}%`;
+                fu.style.top = `${Math.random() * 80 + 10}%`;
+                
+                // 随机动画延迟
+                fu.style.animationDelay = `${Math.random() * 2}s`;
+                
+                // 点击收集福字
+                fu.addEventListener('click', function() {
+                    if (!fu.classList.contains('collected')) {
+                        fu.classList.add('collected');
+                        fu.style.opacity = '0';
+                        fu.style.transform = 'scale(1.5)';
+                        
+                        fuCount++;
+                        document.getElementById('fuCounter').textContent = `收集福字：${fuCount}/${maxFuCount}`;
+                        
+                        // 放烟花庆祝
+                        confetti({
+                            particleCount: 50,
+                            spread: 50,
+                            origin: {
+                                x: parseFloat(fu.style.left) / 100,
+                                y: parseFloat(fu.style.top) / 100
+                            },
+                            colors: ['#ffd700', '#ff6b00', '#ffffff']
+                        });
+                        
+                        // 收集完所有福字后重新开始
+                        if (fuCount >= maxFuCount) {
+                            setTimeout(() => {
+                                showMessage('🎉 恭喜收集完所有福字！');
+                                setTimeout(createFuCharacters, 2000);
+                            }, 1000);
+                        }
+                    }
+                });
+                
+                gameArea.appendChild(fu);
+            }
+        }
+        
+        // 新年愿望墙
+        function addWish() {
+            const input = document.getElementById('wishInput');
+            const wishText = input.value.trim();
+            const wishWall = document.getElementById('wishWall');
+            
+            if (wishText) {
+                const wishItem = document.createElement('div');
+                wishItem.classList.add('wish-item');
+                wishItem.textContent = wishText;
+                
+                // 添加到愿望墙顶部
+                wishWall.insertBefore(wishItem, wishWall.firstChild);
+                
+                // 清空输入框
+                input.value = '';
+                
+                // 放烟花庆祝
+                confetti({
+                    particleCount: 80,
+                    spread: 60,
+                    origin: { y: 0.7 },
+                    colors: ['#ff0000', '#ffff00', '#ffffff', '#ff6b00', '#d43f8d']
+                });
+            } else {
+                showMessage('请输入你的新年愿望！');
+            }
+        }
+        
+        // 微信朋友圈内容生成器
+        function generateGreeting() {
+            const greetings = [
+                "🧧 新年快乐！愿你在新的一年里，财运亨通，事业有成，家庭美满，身体健康！",
+                "🎊 新年新气象！愿你在新的一年里，所有的希望都能如愿，所有的梦想都能实现！",
+                "🌟 新春快乐！愿你在新的一年里，平安喜乐，万事胜意，心想事成！",
+                "🎉 新年快乐！愿你在新的一年里，一帆风顺，二龙腾飞，三阳开泰，四季平安！",
+                "🍊 新春大吉！愿你在新的一年里，五福临门，六六大顺，七星高照，八方来财！",
+                "🌸 新年好！愿你在新的一年里，生活美满，工作顺利，感情甜蜜，万事如意！",
+                "🌈 新年快乐！愿你在新的一年里，笑口常开，好运连连，烦恼远离，快乐相随！",
+                "🎈 新春快乐！愿你在新的一年里，身体健康，财源广进，事业有成，家庭幸福！"
+            ];
+            return greetings[Math.floor(Math.random() * greetings.length)];
+        }
+        
+        function generateNewYearWish() {
+            const wishes = [
+                "💪 在新的一年里，我希望自己能够更加努力工作，实现职业目标",
+                "❤️ 在新的一年里，我希望家人身体健康，平安快乐",
+                "💰 在新的一年里，我希望能够财源广进，财运亨通",
+                "🚗 在新的一年里，我希望能够拥有自己心仪的爱车",
+                "🏠 在新的一年里，我希望能够拥有自己的房子",
+                "✈️ 在新的一年里，我希望能够去更多的地方旅行，开阔眼界",
+                "📚 在新的一年里，我希望能够多读一些好书，充实自己",
+                "💖 在新的一年里，我希望能够找到自己的另一半，收获美满的爱情"
+            ];
+            return wishes[Math.floor(Math.random() * wishes.length)];
+        }
+        
+        function generateQuestions() {
+            const questions = [
+                "1. 你的新年愿望是什么？\n",
+                "2. 过去的一年里，你最开心的事情是什么？\n",
+                "3. 新的一年，你最想完成的一件事是什么？\n",
+                "4. 如果可以实现一个愿望，你希望是什么？\n",
+                "5. 你最期待和谁一起过新年？\n",
+                "6. 新的一年，你最想学习什么新技能？\n",
+                "7. 过去的一年，你最大的收获是什么？\n",
+                "8. 新的一年，你最想去哪里旅行？\n"
+            ];
+            // 随机选择3个问题
+            const selectedQuestions = [];
+            while (selectedQuestions.length < 3) {
+                const randomIndex = Math.floor(Math.random() * questions.length);
+                if (!selectedQuestions.includes(questions[randomIndex])) {
+                    selectedQuestions.push(questions[randomIndex]);
+                }
+            }
+            return selectedQuestions.join("");
+        }
+        
+        function generateHashtags() {
+            const hashtags = [
+                "#新年快乐", "#新春大吉", "#万事如意", "#心想事成",
+                "#新年愿望", "#2026新年", "#朋友圈互动", "#新年快乐2026"
+            ];
+            // 随机选择4个标签
+            const selectedHashtags = [];
+            while (selectedHashtags.length < 4) {
+                const randomIndex = Math.floor(Math.random() * hashtags.length);
+                if (!selectedHashtags.includes(hashtags[randomIndex])) {
+                    selectedHashtags.push(hashtags[randomIndex]);
+                }
+            }
+            return selectedHashtags.join(" ");
+        }
+        
+        function generateFriendshipMessage() {
+            const messages = [
+                "✨ 亲爱的朋友们，感谢过去一年的陪伴与支持！",
+                "🤗 愿我们的友谊在新的一年里更加深厚！",
+                "🌟 期待在新的一年里与大家共同创造更多美好的回忆！",
+                "❤️ 感谢一路有你，新的一年我们继续同行！",
+                "🎉 新的一年，让我们一起加油，共同进步！",
+                "🎊 希望在新的一年里，我们都能成为更好的自己！"
+            ];
+            return messages[Math.floor(Math.random() * messages.length)];
+        }
+        
+        function generateFooter() {
+            const footers = [
+                "\n[爱心] 期待看到大家的回复，让我们一起分享新年的喜悦！",
+                "\n[玫瑰] 快来说说你的想法吧，让我们一起互动起来！",
+                "\n[太阳] 新的一年，新的开始，让我们一起加油！",
+                "\n[烟花] 祝大家新年快乐，万事如意！",
+                "\n[气球] 欢迎大家在评论区留言，分享你的新年故事！"
+            ];
+            return footers[Math.floor(Math.random() * footers.length)];
+        }
+        
+        function generateCircleContent() {
+            // 获取当前日期
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const currentDate = `${year}年${month}月${day}日`;
+            
+            // 生成各部分内容
+            const greeting = generateGreeting();
+            const wish = generateNewYearWish();
+            const questions = generateQuestions();
+            const friendshipMsg = generateFriendshipMessage();
+            const hashtags = generateHashtags();
+            const footer = generateFooter();
+            
+            // 组合内容
+            let content = `📅 ${currentDate}\n\n`;
+            content += `${greeting}\n\n`;
+            content += `我的新年愿望：${wish}\n\n`;
+            content += "【互动时间】\n";
+            content += `${questions}\n`;
+            content += `${friendshipMsg}\n\n`;
+            content += `${hashtags}\n`;
+            content += `${footer}`;
+            
+            // 显示内容
+            document.getElementById('circleContent').textContent = content;
+            document.getElementById('copyResult').textContent = "";
+            
+            // 放烟花庆祝
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#ffff00', '#ffffff', '#ff6b00', '#d43f8d']
+            });
+        }
+        
+        function copyToClipboard() {
+            const content = document.getElementById('circleContent').textContent;
+            const result = document.getElementById('copyResult');
+            
+            if (content === "点击\"生成朋友圈内容\"按钮开始生成") {
+                result.textContent = "请先生成朋友圈内容";
+                return;
+            }
+            
+            // 复制到剪贴板
+            navigator.clipboard.writeText(content)
+                .then(() => {
+                    result.textContent = "🎉 内容已复制到剪贴板！";
+                    // 3秒后清空提示
+                    setTimeout(() => {
+                        result.textContent = "";
+                    }, 3000);
+                })
+                .catch(err => {
+                    result.textContent = "复制失败，请手动复制";
+                });
+        }
+        
+        // 页面加载完成后初始化游戏
+        window.addEventListener('load', function() {
+            // 初始化福字收集游戏
+            createFuCharacters();
+            
+            // 初始化随机祝福
+            generateRandomBlessings();
+        });
+        
+        // 随机生成祝福语
+        function generateRandomBlessings() {
+            // 随机生成代码祝福卡片内容
+            const codeBlessing = document.querySelector('.code-card pre');
+            if (codeBlessing) {
+                const familyBlessings = ["平安安康", "身体健康", "幸福美满", "吉祥如意", "福寿绵长"];
+                const friendBlessings = ["万事胜意", "心想事成", "友谊长存", "快乐相随", "前程似锦"];
+                const careerBlessings = ["步步高升", "事业有成", "财源广进", "大展宏图", "飞黄腾达"];
+                const lifeBlessings = ["温暖有趣", "丰富多彩", "顺风顺水", "无忧无虑", "笑口常开"];
+                
+                const randomFamily = familyBlessings[Math.floor(Math.random() * familyBlessings.length)];
+                const randomFriend = friendBlessings[Math.floor(Math.random() * friendBlessings.length)];
+                const randomCareer = careerBlessings[Math.floor(Math.random() * careerBlessings.length)];
+                const randomLife = lifeBlessings[Math.floor(Math.random() * lifeBlessings.length)];
+                
+                const newCodeContent = `<span class="comment"># 2026马年祝福程序</span>
+<span class="keyword">def</span> <span class="function">new_year_blessing</span>():
+    wish = {
+        <span class="string">"家人"</span>: <span class="string">"${randomFamily}"</span>,
+        <span class="string">"朋友"</span>: <span class="string">"${randomFriend}"</span>,
+        <span class="string">"事业"</span>: <span class="string">"${randomCareer}"</span>,
+        <span class="string">"生活"</span>: <span class="string">"${randomLife}"</span>
+    }
+    <span class="keyword">return</span> <span class="string">"✨ 马年运行成功 → 所有美好都编译通过！"</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    print(new_year_blessing())`;
+                
+                codeBlessing.innerHTML = newCodeContent;
+            }
+            
+            // 随机生成专属祝福内容
+            const blessingItems = document.querySelectorAll('.blessing-item p');
+            if (blessingItems.length > 0) {
+                // 家人祝福
+                const familyBlessings = [
+                    "新的一年，愿爸妈身体健康，笑口常开；愿长辈福寿绵长，平安喜乐。三餐四季，家人闲坐，就是最好的年。",
+                    "愿家人在新的一年里，身体健康，心情愉悦，事事顺心，阖家欢乐。",
+                    "新岁将至，愿家人平安顺遂，幸福安康，团团圆圆，其乐融融。",
+                    "愿父母福寿康宁，愿家人平安喜乐，新的一年，万事如意，心想事成。",
+                    "新的一年，愿家人身体健康，生活美满，事业顺利，家庭和睦。"
+                ];
+                
+                // 朋友祝福
+                const friendBlessings = [
+                    "感谢一路相伴，愿新岁我们依然并肩，日子滚烫，不负韶华。马年暴富、暴美、暴顺利！",
+                    "愿朋友在新的一年里，事业有成，财运亨通，生活美满，幸福安康。",
+                    "新的一年，愿我们的友谊地久天长，愿你事事顺心，步步如意。",
+                    "感谢有你一路同行，新的一年，愿你所求皆所愿，所行化坦途。",
+                    "愿朋友在新的一年里，心想事成，万事如意，快乐相随，好运常伴。"
+                ];
+                
+                // 同事祝福
+                const colleagueBlessings = [
+                    "感谢过往的携手同行，新岁愿我们继续并肩，乘风破浪，事业蒸蒸日上，万事皆可期。",
+                    "愿同事在新的一年里，工作顺利，事业有成，团队和谐，共创辉煌。",
+                    "新的一年，愿我们携手共进，再创佳绩，事业有成，生活美满。",
+                    "感谢同事们的支持与配合，新的一年，愿我们共同进步，事业蒸蒸日上。",
+                    "愿同事在新的一年里，工作顺利，身体健康，家庭幸福，万事如意。"
+                ];
+                
+                if (blessingItems[0]) {
+                    blessingItems[0].textContent = familyBlessings[Math.floor(Math.random() * familyBlessings.length)];
+                }
+                if (blessingItems[1]) {
+                    blessingItems[1].textContent = friendBlessings[Math.floor(Math.random() * friendBlessings.length)];
+                }
+                if (blessingItems[2]) {
+                    blessingItems[2].textContent = colleagueBlessings[Math.floor(Math.random() * colleagueBlessings.length)];
+                }
+            }
+        }
+        
+        // 互动聊天功能
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // 添加用户消息
+                addChatMessage(message, 'user');
+                input.value = '';
+                
+                // 模拟机器人回复
+                setTimeout(() => {
+                    const reply = getChatReply(message);
+                    addChatMessage(reply, 'bot');
+                }, 1000);
+            }
+        }
+        
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getChatReply(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('你好') || lowerMessage.includes('hi') || lowerMessage.includes('hello')) {
+                return '🎉 你好！祝你马年大吉，万事如意！';
+            } else if (lowerMessage.includes('祝福') || lowerMessage.includes('拜年')) {
+                return generateGreeting();
+            } else if (lowerMessage.includes('愿望') || lowerMessage.includes('希望')) {
+                return '✨ 愿你在新的一年里，所有愿望都能实现！';
+            } else if (lowerMessage.includes('游戏') || lowerMessage.includes('玩')) {
+                return '🎮 你可以试试页面上的小游戏，有贪吃蛇、连连看和俄罗斯方块哦！';
+            } else if (lowerMessage.includes('谢谢') || lowerMessage.includes('感谢')) {
+                return '不用客气！祝你新年快乐，心想事成！';
+            } else {
+                const replies = [
+                    '🎉 祝你马年大吉，万事如意！',
+                    '✨ 愿你在新的一年里，所有美好都如期而至！',
+                    '🧧 新春快乐，福寿安康！',
+                    '🎊 新年新气象，愿你事事顺心！',
+                    '🌟 愿你在新的一年里，事业有成，家庭美满！'
+                ];
+                return replies[Math.floor(Math.random() * replies.length)];
+            }
+        }
+        
+        // 小游戏功能
+        function selectGame(gameType) {
+            const gameTitle = document.getElementById('gameTitle');
+            const gameContent = document.getElementById('gameContent');
+            
+            switch(gameType) {
+                case 'snake':
+                    gameTitle.textContent = '🐍 贪吃蛇';
+                    gameContent.innerHTML = `
+                        <canvas id="snakeCanvas" class="game-canvas" width="300" height="300"></canvas>
+                        <div class="game-controls">
+                            <button class="game-btn" onclick="startSnakeGame()">开始游戏</button>
+                            <button class="game-btn" onclick="pauseSnakeGame()">暂停</button>
+                            <button class="game-btn" onclick="resetSnakeGame()">重置</button>
+                        </div>
+                        <div class="game-info">
+                            <p>使用方向键控制蛇的移动，吃到食物得分</p>
+                            <p>得分：<span id="snakeScore">0</span></p>
+                        </div>
+                    `;
+                    initSnakeGame();
+                    break;
+                case '连连看':
+                    gameTitle.textContent = '🔍 连连看';
+                    gameContent.innerHTML = `
+                        <div id="linkGame" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px;"></div>
+                        <div class="game-controls">
+                            <button class="game-btn" onclick="startLinkGame()">开始游戏</button>
+                            <button class="game-btn" onclick="resetLinkGame()">重置</button>
+                        </div>
+                        <div class="game-info">
+                            <p>点击相同的图案进行连接，消除所有图案获胜</p>
+                            <p>时间：<span id="linkTime">0</span>秒</p>
+                        </div>
+                    `;
+                    initLinkGame();
+                    break;
+                case 'tetris':
+                    gameTitle.textContent = '🧱 俄罗斯方块';
+                    gameContent.innerHTML = `
+                        <canvas id="tetrisCanvas" class="game-canvas" width="300" height="400"></canvas>
+                        <div class="game-controls">
+                            <button class="game-btn" onclick="startTetrisGame()">开始游戏</button>
+                            <button class="game-btn" onclick="pauseTetrisGame()">暂停</button>
+                            <button class="game-btn" onclick="resetTetrisGame()">重置</button>
+                        </div>
+                        <div class="game-info">
+                            <p>使用方向键控制方块移动和旋转</p>
+                            <p>得分：<span id="tetrisScore">0</span></p>
+                        </div>
+                    `;
+                    initTetrisGame();
+                    break;
+            }
+        }
+        
+        // 贪吃蛇游戏
+        let snakeGame = null;
+        
+        function initSnakeGame() {
+            const canvas = document.getElementById('snakeCanvas');
+            if (canvas) {
+                snakeGame = {
+                    canvas: canvas,
+                    ctx: canvas.getContext('2d'),
+                    snake: [{x: 150, y: 150}, {x: 140, y: 150}, {x: 130, y: 150}],
+                    food: {x: Math.random() * 290, y: Math.random() * 290},
+                    direction: 'right',
+                    score: 0,
+                    speed: 10,
+                    gameLoop: null,
+                    isPaused: false
+                };
+                
+                // 绘制初始状态
+                drawSnakeGame();
+                
+                // 键盘控制
+                document.addEventListener('keydown', function(e) {
+                    if (snakeGame) {
+                        switch(e.key) {
+                            case 'ArrowUp':
+                                if (snakeGame.direction !== 'down') snakeGame.direction = 'up';
+                                break;
+                            case 'ArrowDown':
+                                if (snakeGame.direction !== 'up') snakeGame.direction = 'down';
+                                break;
+                            case 'ArrowLeft':
+                                if (snakeGame.direction !== 'right') snakeGame.direction = 'left';
+                                break;
+                            case 'ArrowRight':
+                                if (snakeGame.direction !== 'left') snakeGame.direction = 'right';
+                                break;
+                        }
+                    }
+                });
+            }
+        }
+        
+        function drawSnakeGame() {
+            if (!snakeGame) return;
+            
+            const { canvas, ctx, snake, food, score } = snakeGame;
+            
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制食物
+            ctx.fillStyle = '#ff6b00';
+            ctx.beginPath();
+            ctx.arc(food.x, food.y, 5, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // 绘制蛇
+            ctx.fillStyle = '#ffd700';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x, segment.y, 10, 10);
+            });
+            
+            // 更新得分
+            document.getElementById('snakeScore').textContent = score;
+        }
+        
+        function startSnakeGame() {
+            if (!snakeGame || snakeGame.gameLoop) return;
+            
+            snakeGame.isPaused = false;
+            snakeGame.gameLoop = setInterval(() => {
+                if (snakeGame.isPaused) return;
+                
+                // 移动蛇
+                const head = { ...snakeGame.snake[0] };
+                switch(snakeGame.direction) {
+                    case 'up':
+                        head.y -= 10;
+                        break;
+                    case 'down':
+                        head.y += 10;
+                        break;
+                    case 'left':
+                        head.x -= 10;
+                        break;
+                    case 'right':
+                        head.x += 10;
+                        break;
+                }
+                
+                // 检查边界碰撞
+                if (head.x < 0 || head.x >= snakeGame.canvas.width || head.y < 0 || head.y >= snakeGame.canvas.height) {
+                    resetSnakeGame();
+                    return;
+                }
+                
+                // 检查自碰撞
+                if (snakeGame.snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                    resetSnakeGame();
+                    return;
+                }
+                
+                // 检查食物碰撞
+                if (Math.abs(head.x - snakeGame.food.x) < 10 && Math.abs(head.y - snakeGame.food.y) < 10) {
+                    // 吃到食物，增加分数和长度
+                    snakeGame.score += 10;
+                    snakeGame.food = {x: Math.random() * 290, y: Math.random() * 290};
+                } else {
+                    // 没吃到食物，移除尾部
+                    snakeGame.snake.pop();
+                }
+                
+                // 添加新头部
+                snakeGame.snake.unshift(head);
+                
+                // 绘制游戏
+                drawSnakeGame();
+            }, 1000 / snakeGame.speed);
+        }
+        
+        function pauseSnakeGame() {
+            if (snakeGame) {
+                snakeGame.isPaused = !snakeGame.isPaused;
+            }
+        }
+        
+        function resetSnakeGame() {
+            if (snakeGame) {
+                clearInterval(snakeGame.gameLoop);
+                snakeGame.snake = [{x: 150, y: 150}, {x: 140, y: 150}, {x: 130, y: 150}];
+                snakeGame.direction = 'right';
+                snakeGame.score = 0;
+                snakeGame.food = {x: Math.random() * 290, y: Math.random() * 290};
+                snakeGame.gameLoop = null;
+                snakeGame.isPaused = false;
+                drawSnakeGame();
+            }
+        }
+        
+        // 连连看游戏
+        let linkGame = null;
+        
+        function initLinkGame() {
+            linkGame = {
+                tiles: [],
+                selected: null,
+                score: 0,
+                time: 0,
+                gameLoop: null,
+                isPlaying: false
+            };
+            
+            generateLinkGameTiles();
+        }
+        
+        function generateLinkGameTiles() {
+            const gameContainer = document.getElementById('linkGame');
+            if (!gameContainer) return;
+            
+            // 生成图案
+            const symbols = ['🐴', '🧧', '🎊', '🎉', '✨', '🌟', '🏮', '🎁', '🍊', '🌸', '🎈', '🌈'];
+            const tiles = [];
+            
+            // 每种图案生成两个
+            for (let i = 0; i < 12; i++) {
+                tiles.push({ id: i, symbol: symbols[i % symbols.length] });
+                tiles.push({ id: i + 12, symbol: symbols[i % symbols.length] });
+            }
+            
+            // 随机打乱
+            for (let i = tiles.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+            }
+            
+            linkGame.tiles = tiles;
+            
+            // 渲染 tiles
+            gameContainer.innerHTML = '';
+            tiles.forEach(tile => {
+                const tileElement = document.createElement('div');
+                tileElement.style.cssText = 'width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; transition: all 0.3s ease;';
+                tileElement.textContent = tile.symbol;
+                tileElement.onclick = () => selectLinkTile(tile);
+                gameContainer.appendChild(tileElement);
+            });
+        }
+        
+        function selectLinkTile(tile) {
+            if (!linkGame.isPlaying) return;
+            
+            if (!linkGame.selected) {
+                // 第一次选择
+                linkGame.selected = tile;
+                const tiles = document.querySelectorAll('#linkGame div');
+                tiles[tile.id].style.background = 'rgba(255, 215, 0, 0.5)';
+            } else if (linkGame.selected.id !== tile.id && linkGame.selected.symbol === tile.symbol) {
+                // 第二次选择，匹配成功
+                const tiles = document.querySelectorAll('#linkGame div');
+                tiles[linkGame.selected.id].style.opacity = '0';
+                tiles[tile.id].style.opacity = '0';
+                
+                linkGame.score += 10;
+                linkGame.selected = null;
+                
+                // 检查游戏是否结束
+                const remainingTiles = document.querySelectorAll('#linkGame div:not([style*="opacity: 0"])');
+                if (remainingTiles.length === 0) {
+                    clearInterval(linkGame.gameLoop);
+                    linkGame.isPlaying = false;
+                    showMessage('🎉 连连看游戏胜利！');
+                }
+            } else {
+                // 第二次选择，匹配失败
+                const tiles = document.querySelectorAll('#linkGame div');
+                tiles[linkGame.selected.id].style.background = 'rgba(255,255,255,0.2)';
+                linkGame.selected = tile;
+                tiles[tile.id].style.background = 'rgba(255, 215, 0, 0.5)';
+            }
+        }
+        
+        function startLinkGame() {
+            if (linkGame.isPlaying) return;
+            
+            linkGame.isPlaying = true;
+            linkGame.time = 0;
+            linkGame.gameLoop = setInterval(() => {
+                linkGame.time++;
+                document.getElementById('linkTime').textContent = linkGame.time;
+            }, 1000);
+        }
+        
+        function resetLinkGame() {
+            if (linkGame.gameLoop) {
+                clearInterval(linkGame.gameLoop);
+            }
+            linkGame.isPlaying = false;
+            linkGame.selected = null;
+            linkGame.score = 0;
+            linkGame.time = 0;
+            document.getElementById('linkTime').textContent = '0';
+            generateLinkGameTiles();
+        }
+        
+        // 俄罗斯方块游戏
+        let tetrisGame = null;
+        
+        function initTetrisGame() {
+            const canvas = document.getElementById('tetrisCanvas');
+            if (canvas) {
+                tetrisGame = {
+                    canvas: canvas,
+                    ctx: canvas.getContext('2d'),
+                    grid: Array(20).fill().map(() => Array(10).fill(0)),
+                    pieces: [
+                        // I piece
+                        [[1, 1, 1, 1]],
+                        // J piece
+                        [[1, 0, 0], [1, 1, 1]],
+                        // L piece
+                        [[0, 0, 1], [1, 1, 1]],
+                        // O piece
+                        [[1, 1], [1, 1]],
+                        // S piece
+                        [[0, 1, 1], [1, 1, 0]],
+                        // T piece
+                        [[0, 1, 0], [1, 1, 1]],
+                        // Z piece
+                        [[1, 1, 0], [0, 1, 1]]
+                    ],
+                    currentPiece: null,
+                    currentPosition: { x: 3, y: 0 },
+                    score: 0,
+                    gameLoop: null,
+                    isPaused: false
+                };
+                
+                // 绘制初始状态
+                drawTetrisGame();
+                
+                // 键盘控制
+                document.addEventListener('keydown', function(e) {
+                    if (!tetrisGame || !tetrisGame.currentPiece) return;
+                    
+                    switch(e.key) {
+                        case 'ArrowLeft':
+                            moveTetrisPiece(-1, 0);
+                            break;
+                        case 'ArrowRight':
+                            moveTetrisPiece(1, 0);
+                            break;
+                        case 'ArrowDown':
+                            moveTetrisPiece(0, 1);
+                            break;
+                        case 'ArrowUp':
+                            rotateTetrisPiece();
+                            break;
+                    }
+                });
+            }
+        }
+        
+        function drawTetrisGame() {
+            if (!tetrisGame) return;
+            
+            const { canvas, ctx, grid, currentPiece, currentPosition, score } = tetrisGame;
+            
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制网格
+            grid.forEach((row, y) => {
+                row.forEach((cell, x) => {
+                    if (cell) {
+                        ctx.fillStyle = '#ffd700';
+                        ctx.fillRect(x * 30, y * 20, 30, 20);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                        ctx.strokeRect(x * 30, y * 20, 30, 20);
+                    }
+                });
+            });
+            
+            // 绘制当前方块
+            if (currentPiece) {
+                currentPiece.forEach((row, y) => {
+                    row.forEach((cell, x) => {
+                        if (cell) {
+                            ctx.fillStyle = '#ff6b00';
+                            ctx.fillRect((currentPosition.x + x) * 30, (currentPosition.y + y) * 20, 30, 20);
+                            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                            ctx.strokeRect((currentPosition.x + x) * 30, (currentPosition.y + y) * 20, 30, 20);
+                        }
+                    });
+                });
+            }
+            
+            // 更新得分
+            document.getElementById('tetrisScore').textContent = score;
+        }
+        
+        function spawnTetrisPiece() {
+            const randomPiece = tetrisGame.pieces[Math.floor(Math.random() * tetrisGame.pieces.length)];
+            tetrisGame.currentPiece = randomPiece;
+            tetrisGame.currentPosition = { x: 3, y: 0 };
+            
+            // 检查游戏是否结束
+            if (checkTetrisCollision(0, 0)) {
+                resetTetrisGame();
+                showMessage('🎮 游戏结束！');
+            }
+        }
+        
+        function moveTetrisPiece(dx, dy) {
+            if (!tetrisGame.currentPiece) return;
+            
+            if (!checkTetrisCollision(dx, dy)) {
+                tetrisGame.currentPosition.x += dx;
+                tetrisGame.currentPosition.y += dy;
+                drawTetrisGame();
+            } else if (dy > 0) {
+                // 碰撞到地面或其他方块，固定当前方块
+                lockTetrisPiece();
+                clearTetrisLines();
+                spawnTetrisPiece();
+                drawTetrisGame();
+            }
+        }
+        
+        function checkTetrisCollision(dx, dy) {
+            return tetrisGame.currentPiece.some((row, y) => {
+                return row.some((cell, x) => {
+                    if (cell) {
+                        const newX = tetrisGame.currentPosition.x + x + dx;
+                        const newY = tetrisGame.currentPosition.y + y + dy;
+                        return newX < 0 || newX >= 10 || newY >= 20 || (newY >= 0 && tetrisGame.grid[newY][newX]);
+                    }
+                    return false;
+                });
+            });
+        }
+        
+        function lockTetrisPiece() {
+            tetrisGame.currentPiece.forEach((row, y) => {
+                row.forEach((cell, x) => {
+                    if (cell) {
+                        const newY = tetrisGame.currentPosition.y + y;
+                        if (newY >= 0) {
+                            tetrisGame.grid[newY][tetrisGame.currentPosition.x + x] = 1;
+                        }
+                    }
+                });
+            });
+        }
+        
+        function clearTetrisLines() {
+            let linesCleared = 0;
+            
+            for (let y = tetrisGame.grid.length - 1; y >= 0; y--) {
+                if (tetrisGame.grid[y].every(cell => cell)) {
+                    // 清除一行
+                    tetrisGame.grid.splice(y, 1);
+                    tetrisGame.grid.unshift(Array(10).fill(0));
+                    linesCleared++;
+                    y++; // 重新检查当前行
+                }
+            }
+            
+            // 更新得分
+            if (linesCleared > 0) {
+                tetrisGame.score += linesCleared * 100;
+            }
+        }
+        
+        function rotateTetrisPiece() {
+            if (!tetrisGame.currentPiece) return;
+            
+            // 旋转方块
+            const rotatedPiece = tetrisGame.currentPiece[0].map((_, index) => 
+                tetrisGame.currentPiece.map(row => row[index]).reverse()
+            );
+            
+            const originalPiece = tetrisGame.currentPiece;
+            tetrisGame.currentPiece = rotatedPiece;
+            
+            // 检查旋转后是否碰撞
+            if (checkTetrisCollision(0, 0)) {
+                // 碰撞，恢复原方块
+                tetrisGame.currentPiece = originalPiece;
+            } else {
+                drawTetrisGame();
+            }
+        }
+        
+        function startTetrisGame() {
+            if (!tetrisGame || tetrisGame.gameLoop) return;
+            
+            // 生成第一个方块
+            spawnTetrisPiece();
+            
+            tetrisGame.isPaused = false;
+            tetrisGame.gameLoop = setInterval(() => {
+                if (tetrisGame.isPaused) return;
+                moveTetrisPiece(0, 1);
+            }, 1000);
+        }
+        
+        function pauseTetrisGame() {
+            if (tetrisGame) {
+                tetrisGame.isPaused = !tetrisGame.isPaused;
+            }
+        }
+        
+        function resetTetrisGame() {
+            if (tetrisGame) {
+                clearInterval(tetrisGame.gameLoop);
+                tetrisGame.grid = Array(20).fill().map(() => Array(10).fill(0));
+                tetrisGame.currentPiece = null;
+                tetrisGame.currentPosition = { x: 3, y: 0 };
+                tetrisGame.score = 0;
+                tetrisGame.gameLoop = null;
+                tetrisGame.isPaused = false;
+                drawTetrisGame();
+            }
+        }
+    </script>
+</body>
+</html>
